@@ -1,0 +1,21 @@
+{
+  // Node가 .ts를 바로 실행한다(타입 제거 — Node 24.12부터 안정). 그래서 tsc는 타입 검사만 하고 내보내지 않는다.
+  // 지울 수 있는 문법만 쓴다(erasableSyntaxOnly): enum · 런타임 namespace · 매개변수 속성 · 데코레이터 금지.
+  // 상대 import는 .ts 확장자까지 쓴다(allowImportingTsExtensions). 근거: Node 문서 api/typescript
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    // 내보낼 때(우리 tsc는 내보내지 않는다 — Vercel 함수 빌더가 TS를 바꿀 때) 상대 import의 .ts를 .js로 바꾼다(TypeScript 5.7+ — 배포 때 실측 · docs/데모-배포.md)
+    "rewriteRelativeImportExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["src", "db", "scripts", "test", "api"]
+}

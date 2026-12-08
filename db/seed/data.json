@@ -1,0 +1,2730 @@
+{
+  "settings": {
+    "transferDeadlineDays": 3,
+    "depositAccount": {
+      "bank": "견본은행",
+      "number": "000-000000-00000",
+      "holder": "대런패키징"
+    },
+    "returnPeriodDays": 7,
+    "quoteValidDays": 30,
+    "vatRate": 0.1,
+    "documents": [
+      {
+        "doc": "terms",
+        "version": "2026-10-01",
+        "title": "이용약관"
+      },
+      {
+        "doc": "privacy",
+        "version": "2026-10-01",
+        "title": "개인정보 처리방침"
+      }
+    ]
+  },
+  "grades": [
+    {
+      "id": "A",
+      "name": "A 등급",
+      "permissions": {
+        "quote": true,
+        "card": true,
+        "transfer": true
+      }
+    },
+    {
+      "id": "B",
+      "name": "B 등급",
+      "permissions": {
+        "quote": true,
+        "card": false,
+        "transfer": true
+      }
+    },
+    {
+      "id": "C",
+      "name": "C 등급",
+      "permissions": {
+        "quote": false,
+        "card": false,
+        "transfer": true
+      }
+    }
+  ],
+  "accounts": [
+    {
+      "id": "acc-hanbit",
+      "email": "hanbit@example.com",
+      "status": "approved",
+      "rejectReason": null,
+      "grade": "A",
+      "company": {
+        "name": "한빛물산",
+        "bizNo": "9998101237",
+        "ceo": "이한빛",
+        "address": "경기도 김포시 견본로 12",
+        "phone": "031-000-0001",
+        "zip": "10010"
+      },
+      "manager": {
+        "name": "김하나",
+        "phone": "010-0000-0001",
+        "email": "hanbit@example.com"
+      },
+      "discountRate": 0.075,
+      "offer": {
+        "all": true,
+        "except": [
+          "gl-0810"
+        ]
+      },
+      "contractPrices": {
+        "bx-0101": 21600,
+        "bx-0210": 27900,
+        "ml-0201": 16200,
+        "tp-0301": 38000,
+        "cs-0401": 8900,
+        "fm-0501": 49000,
+        "bd-0701": 21000,
+        "gl-0801": 14500
+      },
+      "short": "A 등급 · 견적 · 카드 · 무통장 · 할인 7.5% · 상품별 공급가 8",
+      "story": "가장 넓은 거래처 — 공급가 · 할인가 · 기본가가 섞여 보이고 절단 방지 장갑 하나만 닫혔다"
+    },
+    {
+      "id": "acc-dawon",
+      "email": "dawon@example.com",
+      "status": "approved",
+      "rejectReason": null,
+      "grade": "C",
+      "company": {
+        "name": "다온유통",
+        "bizNo": "9998204565",
+        "ceo": "박다온",
+        "address": "인천광역시 서구 견본대로 340",
+        "phone": "032-000-0002"
+      },
+      "manager": {
+        "name": "최두리",
+        "phone": "010-0000-0002",
+        "email": "dawon@example.com"
+      },
+      "discountRate": 0,
+      "offer": {
+        "categories": [
+          "box",
+          "mailer",
+          "tape"
+        ]
+      },
+      "contractPrices": {
+        "tp-0301": 39000
+      },
+      "short": "C 등급 · 무통장만 · 견적 없음 · 박스 · 봉투 · 테이프만",
+      "story": "좁은 거래처 — 세 분류만 열렸고 할인율이 없어 기본가가 많다. 견적 · 카드 권한이 없다"
+    },
+    {
+      "id": "acc-saebom",
+      "email": "saebom@example.com",
+      "status": "pending",
+      "rejectReason": null,
+      "grade": null,
+      "company": {
+        "name": "새봄포장",
+        "bizNo": "9998307894",
+        "ceo": "정새봄",
+        "address": "경기도 화성시 견본길 7",
+        "phone": "031-000-0003",
+        "zip": "18450"
+      },
+      "manager": {
+        "name": "정새봄",
+        "phone": "010-0000-0003",
+        "email": "saebom@example.com"
+      },
+      "discountRate": 0,
+      "offer": {
+        "categories": []
+      },
+      "contractPrices": {},
+      "short": "승인 대기",
+      "story": "가입했고 승인 전 — 상품은 보이고 가격 · 담기는 없다(A1 · A2)"
+    },
+    {
+      "id": "acc-mirae",
+      "email": "mirae@example.com",
+      "status": "rejected",
+      "rejectReason": "사업자등록증 파일의 번호를 읽을 수 없습니다. 선명한 파일로 다시 첨부해 주십시오.",
+      "grade": null,
+      "company": {
+        "name": "미래소재",
+        "bizNo": "9998400127",
+        "ceo": "한미래",
+        "address": "충청남도 천안시 견본로 88",
+        "phone": "041-000-0004",
+        "zip": "31100"
+      },
+      "manager": {
+        "name": "한미래",
+        "phone": "010-0000-0004",
+        "email": "mirae@example.com"
+      },
+      "discountRate": 0,
+      "offer": {
+        "categories": []
+      },
+      "contractPrices": {},
+      "short": "반려 — 다시 신청",
+      "story": "반려됐다 — 사유를 보고 고쳐 다시 신청한다(A2)"
+    },
+    {
+      "id": "acc-gaon",
+      "email": "gaon@example.com",
+      "status": "suspended",
+      "rejectReason": null,
+      "grade": "B",
+      "company": {
+        "name": "가온상회",
+        "bizNo": "9998606784",
+        "ceo": "윤가온",
+        "address": "경기도 부천시 견본로 45",
+        "phone": "032-000-0006",
+        "zip": "14530"
+      },
+      "manager": {
+        "name": "윤가온",
+        "phone": "010-0000-0006",
+        "email": "gaon@example.com"
+      },
+      "discountRate": 0,
+      "offer": {
+        "all": true,
+        "except": []
+      },
+      "contractPrices": {},
+      "suspension": {
+        "reason": "대금 연체 — 미수금 정리 뒤 해제합니다.",
+        "at": -3
+      },
+      "short": "정지 — 로그인 403 · 정지 안내",
+      "story": "승인됐다가 담당자가 거래를 정지했다 — 로그인은 403(비밀번호가 맞을 때만) · 세션이 있으면 모든 화면에 정지 안내(1.10.0)"
+    },
+    {
+      "id": "acc-sora",
+      "email": "sora@example.com",
+      "status": "withdrawn",
+      "rejectReason": null,
+      "grade": null,
+      "company": {
+        "name": "소라포장",
+        "bizNo": "9998709018",
+        "ceo": "서소라",
+        "address": "부산광역시 강서구 견본로 9",
+        "phone": "051-000-0007",
+        "zip": "46700"
+      },
+      "manager": {
+        "name": "서소라",
+        "phone": "010-0000-0007",
+        "email": "sora@example.com"
+      },
+      "discountRate": 0,
+      "offer": {
+        "categories": []
+      },
+      "contractPrices": {},
+      "short": "탈퇴 — 로그인 403 · 같은 이메일로 다시 가입",
+      "story": "탈퇴했다 — 로그인은 403 「탈퇴한 계정이에요」(비밀번호가 맞을 때만 · 정책 ⑫) · 같은 이메일 · 사업자번호로 다시 가입할 수 있다(결정 ⑨)"
+    }
+  ],
+  "taxInfos": {
+    "acc-hanbit": {
+      "companyName": "한빛물산",
+      "bizNo": "9998101237",
+      "ceo": "이한빛",
+      "businessType": "도매 및 소매업",
+      "businessItem": "포장재 · 산업용 소모품",
+      "email": "tax@hanbit.example.com"
+    }
+  },
+  "signups": {
+    "acc-hanbit": {
+      "appliedAt": -210,
+      "bizCert": {
+        "name": "사업자등록증_한빛물산.pdf",
+        "size": 312448,
+        "contentType": "application/pdf"
+      },
+      "previousRejectReason": null
+    },
+    "acc-dawon": {
+      "appliedAt": -95,
+      "bizCert": {
+        "name": "사업자등록증_다온유통.jpg",
+        "size": 845210,
+        "contentType": "image/jpeg"
+      },
+      "previousRejectReason": null
+    },
+    "acc-saebom": {
+      "appliedAt": -1.3,
+      "bizCert": {
+        "name": "사업자등록증_새봄포장.pdf",
+        "size": 284512,
+        "contentType": "application/pdf"
+      },
+      "previousRejectReason": null
+    },
+    "acc-gaon": {
+      "appliedAt": -150,
+      "bizCert": {
+        "name": "사업자등록증_가온상회.png",
+        "size": 402118,
+        "contentType": "image/png"
+      },
+      "previousRejectReason": null
+    },
+    "acc-sora": {
+      "appliedAt": -60,
+      "bizCert": {
+        "name": "사업자등록증_소라포장.jpg",
+        "size": 655300,
+        "contentType": "image/jpeg"
+      },
+      "previousRejectReason": null
+    },
+    "acc-mirae": {
+      "appliedAt": -4.6,
+      "bizCert": {
+        "name": "사업자등록증_미래소재.jpg",
+        "size": 1203877,
+        "contentType": "image/jpeg"
+      },
+      "previousRejectReason": null
+    }
+  },
+  "categories": [
+    {
+      "id": "box",
+      "name": "골판지 박스",
+      "icon": "box"
+    },
+    {
+      "id": "mailer",
+      "name": "택배 봉투",
+      "icon": "mailer"
+    },
+    {
+      "id": "tape",
+      "name": "포장 테이프",
+      "icon": "tape"
+    },
+    {
+      "id": "cushion",
+      "name": "완충재",
+      "icon": "cushion"
+    },
+    {
+      "id": "film",
+      "name": "랩 · 스트레치 필름",
+      "icon": "film"
+    },
+    {
+      "id": "label",
+      "name": "라벨 · 스티커",
+      "icon": "label"
+    },
+    {
+      "id": "band",
+      "name": "결속 · 밴드",
+      "icon": "band"
+    },
+    {
+      "id": "glove",
+      "name": "작업 장갑",
+      "icon": "glove"
+    }
+  ],
+  "products": [
+    {
+      "id": "bx-0101",
+      "sku": "BX-0101",
+      "name": "택배 박스 1호",
+      "categoryId": "box",
+      "spec": "220 × 190 × 90mm",
+      "material": "골판지 B골",
+      "description": "택배 박스 1호 — 220 × 190 × 90mm · 골판지 B골. 묶음 하나에 50개.",
+      "pack": {
+        "per": 50,
+        "unit": "개"
+      },
+      "moq": 2,
+      "step": 1,
+      "listPrice": 24000,
+      "stockQty": 400,
+      "lowStock": 40,
+      "isNew": false,
+      "isPick": true,
+      "returnable": true,
+      "discontinued": false,
+      "images": [
+        "i_jwx6qudrskp5uvmhkufiolvdlo",
+        "i_wtfpyuzteqgstoma46kj2tdrdo",
+        "i_q4uhmwgxn6burta3koe6l7sr42"
+      ],
+      "cover": "i_jwx6qudrskp5uvmhkufiolvdlo"
+    },
+    {
+      "id": "bx-0103",
+      "sku": "BX-0103",
+      "name": "택배 박스 3호",
+      "categoryId": "box",
+      "spec": "340 × 250 × 210mm",
+      "material": "골판지 B골",
+      "description": "택배 박스 3호 — 340 × 250 × 210mm · 골판지 B골. 묶음 하나에 30개.",
+      "pack": {
+        "per": 30,
+        "unit": "개"
+      },
+      "moq": 2,
+      "step": 1,
+      "listPrice": 27000,
+      "stockQty": 260,
+      "lowStock": 40,
+      "isNew": false,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "images": [
+        "i_mr2sy4g55coyek4rsajxwdq6g6"
+      ],
+      "cover": "i_mr2sy4g55coyek4rsajxwdq6g6"
+    },
+    {
+      "id": "bx-0105",
+      "sku": "BX-0105",
+      "name": "택배 박스 5호",
+      "categoryId": "box",
+      "spec": "410 × 310 × 280mm",
+      "material": "골판지 BB골",
+      "description": "택배 박스 5호 — 410 × 310 × 280mm · 골판지 BB골. 묶음 하나에 20개.",
+      "pack": {
+        "per": 20,
+        "unit": "개"
+      },
+      "moq": 1,
+      "step": 1,
+      "listPrice": 29000,
+      "stockQty": 12,
+      "lowStock": 20,
+      "isNew": false,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "images": [],
+      "cover": null
+    },
+    {
+      "id": "bx-0210",
+      "sku": "BX-0210",
+      "name": "무지 정사각 박스 200",
+      "categoryId": "box",
+      "spec": "200 × 200 × 200mm",
+      "material": "골판지 E골",
+      "description": "무지 정사각 박스 200 — 200 × 200 × 200mm · 골판지 E골. 묶음 하나에 40개.",
+      "pack": {
+        "per": 40,
+        "unit": "개"
+      },
+      "moq": 5,
+      "step": 5,
+      "listPrice": 31000,
+      "stockQty": 300,
+      "lowStock": 50,
+      "isNew": true,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "images": [],
+      "cover": null
+    },
+    {
+      "id": "bx-0399",
+      "sku": "BX-0399",
+      "name": "친환경 재생지 크라프트 택배 박스 5호(가로 410 × 세로 310 × 높이 280mm · 이중골 BB · 무지)",
+      "categoryId": "box",
+      "spec": "410 × 310 × 280mm",
+      "material": "재생 골판지 BB골",
+      "description": "친환경 재생지 크라프트 택배 박스 5호(가로 410 × 세로 310 × 높이 280mm · 이중골 BB · 무지) — 410 × 310 × 280mm · 재생 골판지 BB골. 묶음 하나에 20개.",
+      "pack": {
+        "per": 20,
+        "unit": "개"
+      },
+      "moq": 2,
+      "step": 2,
+      "listPrice": 33000,
+      "stockQty": 120,
+      "lowStock": 20,
+      "isNew": true,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "images": [
+        "i_zk5fx2vnumwc5vrapqpts7677g"
+      ],
+      "cover": "i_zk5fx2vnumwc5vrapqpts7677g"
+    },
+    {
+      "id": "ml-0201",
+      "sku": "ML-0201",
+      "name": "HD 택배 봉투 회색",
+      "categoryId": "mailer",
+      "spec": "250 × 350mm · 50μ",
+      "material": "HDPE",
+      "description": "HD 택배 봉투 회색 — 250 × 350mm · 50μ · HDPE. 묶음 하나에 100장.",
+      "pack": {
+        "per": 100,
+        "unit": "장"
+      },
+      "moq": 5,
+      "step": 5,
+      "listPrice": 18000,
+      "stockQty": 500,
+      "lowStock": 50,
+      "isNew": false,
+      "isPick": true,
+      "returnable": true,
+      "discontinued": false,
+      "images": [
+        "i_asdyoqur5muuuemn5x42p4ycfv"
+      ],
+      "cover": "i_asdyoqur5muuuemn5x42p4ycfv"
+    },
+    {
+      "id": "ml-0203",
+      "sku": "ML-0203",
+      "name": "HD 택배 봉투 흑색",
+      "categoryId": "mailer",
+      "spec": "350 × 450mm · 60μ",
+      "material": "HDPE",
+      "description": "HD 택배 봉투 흑색 — 350 × 450mm · 60μ · HDPE. 묶음 하나에 100장.",
+      "pack": {
+        "per": 100,
+        "unit": "장"
+      },
+      "moq": 5,
+      "step": 5,
+      "listPrice": 23000,
+      "stockQty": 210,
+      "lowStock": 50,
+      "isNew": false,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "images": [],
+      "cover": null
+    },
+    {
+      "id": "ml-0310",
+      "sku": "ML-0310",
+      "name": "에어캡 안전 봉투",
+      "categoryId": "mailer",
+      "spec": "200 × 250mm",
+      "material": "에어캡 + 크라프트지",
+      "description": "에어캡 안전 봉투 — 200 × 250mm · 에어캡 + 크라프트지. 묶음 하나에 100장.",
+      "pack": {
+        "per": 100,
+        "unit": "장"
+      },
+      "moq": 2,
+      "step": 1,
+      "listPrice": 32000,
+      "stockQty": 0,
+      "lowStock": 10,
+      "isNew": false,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "images": [
+        "i_hx3r63hfsk2l3kv7xsxjsetyyy",
+        "i_bzfc3coklzukm2q6b7pdbvw7ur"
+      ],
+      "cover": "i_hx3r63hfsk2l3kv7xsxjsetyyy"
+    },
+    {
+      "id": "tp-0301",
+      "sku": "TP-0301",
+      "name": "OPP 투명 테이프 48mm",
+      "categoryId": "tape",
+      "spec": "48mm × 80m · 45μ",
+      "material": "OPP",
+      "description": "OPP 투명 테이프 48mm — 48mm × 80m · 45μ · OPP. 묶음 하나에 50개.",
+      "pack": {
+        "per": 50,
+        "unit": "개"
+      },
+      "moq": 1,
+      "step": 1,
+      "listPrice": 42000,
+      "stockQty": 800,
+      "lowStock": 60,
+      "isNew": true,
+      "isPick": true,
+      "returnable": true,
+      "discontinued": false,
+      "images": [
+        "i_swwuowvdp6ssq3uulomowxo3cv",
+        "i_gzpjkzb33ozxam6pycoktmklpf",
+        "i_dbdt3hl4yh7p2dcxnmzbjtgykm",
+        "i_q3mrbp7qwexmo6ph6xzanznh33",
+        "i_kjz2xs6wazzzkdfazweso4lona"
+      ],
+      "cover": "i_dbdt3hl4yh7p2dcxnmzbjtgykm"
+    },
+    {
+      "id": "tp-0305",
+      "sku": "TP-0305",
+      "name": "크라프트 종이 테이프",
+      "categoryId": "tape",
+      "spec": "50mm × 50m",
+      "material": "크라프트지",
+      "description": "크라프트 종이 테이프 — 50mm × 50m · 크라프트지. 묶음 하나에 50개.",
+      "pack": {
+        "per": 50,
+        "unit": "개"
+      },
+      "moq": 1,
+      "step": 1,
+      "listPrice": 56000,
+      "stockQty": 90,
+      "lowStock": 30,
+      "isNew": true,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "images": [],
+      "cover": null
+    },
+    {
+      "id": "tp-0320",
+      "sku": "TP-0320",
+      "name": "취급주의 인쇄 테이프",
+      "categoryId": "tape",
+      "spec": "48mm × 50m",
+      "material": "OPP · 1도 인쇄",
+      "description": "취급주의 인쇄 테이프 — 48mm × 50m · OPP · 1도 인쇄. 묶음 하나에 50개.",
+      "pack": {
+        "per": 50,
+        "unit": "개"
+      },
+      "moq": 2,
+      "step": 2,
+      "listPrice": 49000,
+      "stockQty": 16,
+      "lowStock": 20,
+      "isNew": false,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "images": [],
+      "cover": null
+    },
+    {
+      "id": "cs-0401",
+      "sku": "CS-0401",
+      "name": "에어캡 롤 0.2T",
+      "categoryId": "cushion",
+      "spec": "500mm × 50m",
+      "material": "LDPE",
+      "description": "에어캡 롤 0.2T — 500mm × 50m · LDPE. 묶음 하나에 1롤.",
+      "pack": {
+        "per": 1,
+        "unit": "롤"
+      },
+      "moq": 10,
+      "step": 5,
+      "listPrice": 9850,
+      "stockQty": 900,
+      "lowStock": 100,
+      "isNew": false,
+      "isPick": true,
+      "returnable": true,
+      "discontinued": false,
+      "images": [
+        "i_5i2rzvswxcspsmljeqnws7527t"
+      ],
+      "cover": "i_5i2rzvswxcspsmljeqnws7527t"
+    },
+    {
+      "id": "cs-0402",
+      "sku": "CS-0402",
+      "name": "에어캡 롤 0.4T",
+      "categoryId": "cushion",
+      "spec": "1000mm × 50m",
+      "material": "LDPE 이중",
+      "description": "에어캡 롤 0.4T — 1000mm × 50m · LDPE 이중. 묶음 하나에 1롤.",
+      "pack": {
+        "per": 1,
+        "unit": "롤"
+      },
+      "moq": 5,
+      "step": 5,
+      "listPrice": 21000,
+      "stockQty": 300,
+      "lowStock": 50,
+      "isNew": false,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "images": [],
+      "cover": null
+    },
+    {
+      "id": "cs-0410",
+      "sku": "CS-0410",
+      "name": "종이 완충재 허니컴",
+      "categoryId": "cushion",
+      "spec": "500mm × 100m",
+      "material": "크라프트지",
+      "description": "종이 완충재 허니컴 — 500mm × 100m · 크라프트지. 묶음 하나에 1롤.",
+      "pack": {
+        "per": 1,
+        "unit": "롤"
+      },
+      "moq": 2,
+      "step": 1,
+      "listPrice": 38000,
+      "stockQty": 140,
+      "lowStock": 20,
+      "isNew": true,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "images": [],
+      "cover": null
+    },
+    {
+      "id": "fm-0501",
+      "sku": "FM-0501",
+      "name": "스트레치 필름 수동용",
+      "categoryId": "film",
+      "spec": "500mm × 300m · 20μ",
+      "material": "LLDPE",
+      "description": "스트레치 필름 수동용 — 500mm × 300m · 20μ · LLDPE. 묶음 하나에 6롤.",
+      "pack": {
+        "per": 6,
+        "unit": "롤"
+      },
+      "moq": 1,
+      "step": 1,
+      "listPrice": 54000,
+      "stockQty": 220,
+      "lowStock": 30,
+      "isNew": false,
+      "isPick": true,
+      "returnable": true,
+      "discontinued": false,
+      "images": [
+        "i_isre3zhxofzfesv7jkwbx2mve6",
+        "i_evvplkhfvxuphk3ddibylj2rfv"
+      ],
+      "cover": "i_isre3zhxofzfesv7jkwbx2mve6"
+    },
+    {
+      "id": "fm-0502",
+      "sku": "FM-0502",
+      "name": "스트레치 필름 기계용",
+      "categoryId": "film",
+      "spec": "500mm × 1500m · 23μ",
+      "material": "LLDPE",
+      "description": "스트레치 필름 기계용 — 500mm × 1500m · 23μ · LLDPE. 묶음 하나에 1롤.",
+      "pack": {
+        "per": 1,
+        "unit": "롤"
+      },
+      "moq": 4,
+      "step": 2,
+      "listPrice": 47000,
+      "stockQty": 10,
+      "lowStock": 16,
+      "isNew": false,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "images": [
+        "i_doovx6se2szgbhgmza34r6tfjb",
+        "i_cel3lfpi7vgn4brzor6brcufcm"
+      ],
+      "cover": "i_doovx6se2szgbhgmza34r6tfjb"
+    },
+    {
+      "id": "lb-0601",
+      "sku": "LB-0601",
+      "name": "물류 라벨 100 × 150",
+      "categoryId": "label",
+      "spec": "100 × 150mm · 감열",
+      "material": "감열지",
+      "description": "물류 라벨 100 × 150 — 100 × 150mm · 감열 · 감열지. 묶음 하나에 10롤.",
+      "pack": {
+        "per": 10,
+        "unit": "롤"
+      },
+      "moq": 1,
+      "step": 1,
+      "listPrice": 26000,
+      "stockQty": 180,
+      "lowStock": 20,
+      "isNew": false,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "images": [],
+      "cover": null
+    },
+    {
+      "id": "lb-0620",
+      "sku": "LB-0620",
+      "name": "취급주의 스티커",
+      "categoryId": "label",
+      "spec": "70 × 30mm · 1000매",
+      "material": "아트지",
+      "description": "취급주의 스티커 — 70 × 30mm · 1000매 · 아트지. 묶음 하나에 10롤.",
+      "pack": {
+        "per": 10,
+        "unit": "롤"
+      },
+      "moq": 1,
+      "step": 1,
+      "listPrice": 19000,
+      "stockQty": 150,
+      "lowStock": 20,
+      "isNew": true,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "images": [],
+      "cover": null
+    },
+    {
+      "id": "lb-0640",
+      "sku": "LB-0640",
+      "name": "주소 인쇄 라벨 A4 18칸",
+      "categoryId": "label",
+      "spec": "A4 · 18칸 · 100매",
+      "material": "모조지",
+      "description": "주소 인쇄 라벨 A4 18칸 — A4 · 18칸 · 100매 · 모조지. 묶음 하나에 5권.",
+      "pack": {
+        "per": 5,
+        "unit": "권"
+      },
+      "moq": 1,
+      "step": 1,
+      "listPrice": 21000,
+      "stockQty": 75,
+      "lowStock": 10,
+      "isNew": false,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "images": [],
+      "cover": null
+    },
+    {
+      "id": "bd-0701",
+      "sku": "BD-0701",
+      "name": "PP 밴드 15mm",
+      "categoryId": "band",
+      "spec": "15mm × 1000m",
+      "material": "PP",
+      "description": "PP 밴드 15mm — 15mm × 1000m · PP. 묶음 하나에 1롤.",
+      "pack": {
+        "per": 1,
+        "unit": "롤"
+      },
+      "moq": 5,
+      "step": 5,
+      "listPrice": 23000,
+      "stockQty": 260,
+      "lowStock": 40,
+      "isNew": false,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "images": [],
+      "cover": null
+    },
+    {
+      "id": "bd-0705",
+      "sku": "BD-0705",
+      "name": "케이블 타이 300mm",
+      "categoryId": "band",
+      "spec": "4.8 × 300mm · 100개입",
+      "material": "나일론 66",
+      "description": "케이블 타이 300mm — 4.8 × 300mm · 100개입 · 나일론 66. 묶음 하나에 10봉.",
+      "pack": {
+        "per": 10,
+        "unit": "봉"
+      },
+      "moq": 2,
+      "step": 2,
+      "listPrice": 15750,
+      "stockQty": 400,
+      "lowStock": 40,
+      "isNew": false,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "images": [],
+      "cover": null
+    },
+    {
+      "id": "gl-0801",
+      "sku": "GL-0801",
+      "name": "코팅 작업 장갑 NBR",
+      "categoryId": "glove",
+      "spec": "M · L · 10켤레",
+      "material": "폴리에스터 + NBR",
+      "description": "코팅 작업 장갑 NBR — M · L · 10켤레 · 폴리에스터 + NBR. 묶음 하나에 10봉.",
+      "pack": {
+        "per": 10,
+        "unit": "봉"
+      },
+      "moq": 5,
+      "step": 5,
+      "listPrice": 16000,
+      "stockQty": 600,
+      "lowStock": 50,
+      "isNew": true,
+      "isPick": true,
+      "returnable": false,
+      "discontinued": false,
+      "images": [],
+      "cover": null
+    },
+    {
+      "id": "gl-0802",
+      "sku": "GL-0802",
+      "name": "면 작업 장갑",
+      "categoryId": "glove",
+      "spec": "프리 · 10켤레",
+      "material": "면 · 폴리",
+      "description": "면 작업 장갑 — 프리 · 10켤레 · 면 · 폴리. 묶음 하나에 10봉.",
+      "pack": {
+        "per": 10,
+        "unit": "봉"
+      },
+      "moq": 10,
+      "step": 10,
+      "listPrice": 9000,
+      "stockQty": 0,
+      "lowStock": 20,
+      "isNew": false,
+      "isPick": false,
+      "returnable": false,
+      "discontinued": false,
+      "images": [],
+      "cover": null
+    },
+    {
+      "id": "gl-0810",
+      "sku": "GL-0810",
+      "name": "절단 방지 장갑 5등급",
+      "categoryId": "glove",
+      "spec": "L · 1켤레",
+      "material": "HPPE",
+      "description": "절단 방지 장갑 5등급 — L · 1켤레 · HPPE. 묶음 하나에 12켤레.",
+      "pack": {
+        "per": 12,
+        "unit": "켤레"
+      },
+      "moq": 1,
+      "step": 1,
+      "listPrice": 64000,
+      "stockQty": 8,
+      "lowStock": 10,
+      "isNew": true,
+      "isPick": false,
+      "returnable": false,
+      "discontinued": false,
+      "images": [],
+      "cover": null
+    },
+    {
+      "id": "tp-0299",
+      "sku": "TP-0299",
+      "name": "OPP 투명 테이프 48mm(구형)",
+      "categoryId": "tape",
+      "spec": "48mm × 80m · 40μ",
+      "material": "OPP",
+      "description": "OPP 투명 테이프 48mm(구형) — 48mm × 80m · 40μ · OPP. 묶음 하나에 50개.",
+      "pack": {
+        "per": 50,
+        "unit": "개"
+      },
+      "moq": 1,
+      "step": 1,
+      "listPrice": 39000,
+      "stockQty": 0,
+      "lowStock": 10,
+      "isNew": false,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": true,
+      "images": [
+        "i_qtxkx3ujlhoj4jmigea54h3rpg"
+      ],
+      "cover": "i_qtxkx3ujlhoj4jmigea54h3rpg"
+    },
+    {
+      "id": "tp-0330",
+      "sku": "TP-0330",
+      "name": "로고 인쇄 테이프 48mm(다온유통 인쇄)",
+      "categoryId": "tape",
+      "spec": "48mm × 50m",
+      "material": "OPP · 2도 인쇄",
+      "description": "로고 인쇄 테이프 48mm(다온유통 인쇄) — 48mm × 50m · OPP · 2도 인쇄. 묶음 하나에 50개.",
+      "pack": {
+        "per": 50,
+        "unit": "개"
+      },
+      "moq": 4,
+      "step": 2,
+      "listPrice": 61000,
+      "stockQty": 120,
+      "lowStock": 20,
+      "isNew": false,
+      "isPick": false,
+      "returnable": true,
+      "discontinued": false,
+      "audience": "selected",
+      "audienceAccountIds": [
+        "acc-dawon"
+      ],
+      "images": [],
+      "cover": null
+    }
+  ],
+  "banners": [
+    {
+      "id": "bn-1",
+      "title": "택배 박스 · 봉투 한 번에 담기",
+      "sub": "목록에서 수량을 넣고 한꺼번에 장바구니로",
+      "href": "/products?category=box",
+      "visible": true
+    },
+    {
+      "id": "bn-2",
+      "title": "이번 달 신상품",
+      "sub": "종이 테이프 · 허니컴 완충재 · 재생지 박스",
+      "href": "/products?tab=new",
+      "visible": true
+    },
+    {
+      "id": "bn-3",
+      "title": "자주 찾는 추천 상품",
+      "sub": null,
+      "href": "/products?tab=pick",
+      "visible": true
+    },
+    {
+      "id": "bn-4",
+      "title": "9월 완충재 기획전(지남)",
+      "sub": "에어캡 · 에어 쿠션 묶음 할인",
+      "href": "/products?category=cushion",
+      "visible": false
+    }
+  ],
+  "orders": [
+    {
+      "id": "or-01",
+      "accountId": "acc-hanbit",
+      "status": "awaiting_payment",
+      "at": -0.1,
+      "lines": [
+        {
+          "productId": "bx-0101",
+          "sku": "BX-0101",
+          "name": "택배 박스 1호",
+          "spec": "220 × 190 × 90mm",
+          "pack": {
+            "per": 50,
+            "unit": "개"
+          },
+          "packPrice": 21600,
+          "quantity": 4,
+          "lineTotal": 86400,
+          "returnable": true
+        },
+        {
+          "productId": "tp-0301",
+          "sku": "TP-0301",
+          "name": "OPP 투명 테이프 48mm",
+          "spec": "48mm × 80m · 45μ",
+          "pack": {
+            "per": 50,
+            "unit": "개"
+          },
+          "packPrice": 38000,
+          "quantity": 2,
+          "lineTotal": 76000,
+          "returnable": true
+        }
+      ],
+      "totals": {
+        "subtotal": 162400,
+        "vat": 16240,
+        "shipping": 0,
+        "total": 178640
+      },
+      "shipping": {
+        "receiver": "김하나",
+        "phone": "010-0000-0001",
+        "zip": "10010",
+        "address": "경기도 김포시 견본로 12",
+        "detail": "물류동 1층"
+      },
+      "memo": "오전 하차 부탁드립니다",
+      "priceSource": "cart",
+      "quoteId": null,
+      "payment": {
+        "method": "transfer",
+        "status": "pending",
+        "paidAt": null,
+        "failReason": null
+      },
+      "shipment": null,
+      "claim": null,
+      "history": [
+        [
+          "awaiting_payment",
+          -0.1
+        ]
+      ],
+      "agreements": [
+        {
+          "doc": "terms",
+          "version": "2026-10-01"
+        },
+        {
+          "doc": "privacy",
+          "version": "2026-10-01"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "or-02",
+      "accountId": "acc-hanbit",
+      "status": "awaiting_payment",
+      "at": -4.5,
+      "lines": [
+        {
+          "productId": "ml-0203",
+          "sku": "ML-0203",
+          "name": "HD 택배 봉투 흑색",
+          "spec": "350 × 450mm · 60μ",
+          "pack": {
+            "per": 100,
+            "unit": "장"
+          },
+          "packPrice": 21275,
+          "quantity": 5,
+          "lineTotal": 106375,
+          "returnable": true
+        }
+      ],
+      "totals": {
+        "subtotal": 106375,
+        "vat": 10637,
+        "shipping": 0,
+        "total": 117012
+      },
+      "shipping": {
+        "receiver": "김하나",
+        "phone": "010-0000-0001",
+        "zip": "10010",
+        "address": "경기도 김포시 견본로 12",
+        "detail": "물류동 1층"
+      },
+      "memo": null,
+      "priceSource": "cart",
+      "quoteId": null,
+      "payment": {
+        "method": "transfer",
+        "status": "pending",
+        "paidAt": null,
+        "failReason": null
+      },
+      "shipment": null,
+      "claim": null,
+      "history": [
+        [
+          "awaiting_payment",
+          -4.5
+        ]
+      ],
+      "agreements": [
+        {
+          "doc": "terms",
+          "version": "2026-10-01"
+        },
+        {
+          "doc": "privacy",
+          "version": "2026-10-01"
+        }
+      ],
+      "story": "입금 기한 지남 — 기한 작업을 돌리면 자동 취소"
+    },
+    {
+      "id": "or-03",
+      "accountId": "acc-hanbit",
+      "status": "awaiting_payment",
+      "at": -0.05,
+      "lines": [
+        {
+          "productId": "fm-0501",
+          "sku": "FM-0501",
+          "name": "스트레치 필름 수동용",
+          "spec": "500mm × 300m · 20μ",
+          "pack": {
+            "per": 6,
+            "unit": "롤"
+          },
+          "packPrice": 49000,
+          "quantity": 2,
+          "lineTotal": 98000,
+          "returnable": true
+        }
+      ],
+      "totals": {
+        "subtotal": 98000,
+        "vat": 9800,
+        "shipping": 0,
+        "total": 107800
+      },
+      "shipping": {
+        "receiver": "김하나",
+        "phone": "010-0000-0001",
+        "zip": "10010",
+        "address": "경기도 김포시 견본로 12",
+        "detail": "물류동 1층"
+      },
+      "memo": null,
+      "priceSource": "cart",
+      "quoteId": null,
+      "payment": {
+        "method": "card",
+        "status": "failed",
+        "paidAt": null,
+        "failReason": "카드 한도를 넘었습니다(목)"
+      },
+      "shipment": null,
+      "claim": null,
+      "history": [
+        [
+          "awaiting_payment",
+          -0.05
+        ]
+      ],
+      "agreements": [
+        {
+          "doc": "terms",
+          "version": "2026-10-01"
+        },
+        {
+          "doc": "privacy",
+          "version": "2026-10-01"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "or-04",
+      "accountId": "acc-hanbit",
+      "status": "paid",
+      "at": -1.5,
+      "lines": [
+        {
+          "productId": "cs-0401",
+          "sku": "CS-0401",
+          "name": "에어캡 롤 0.2T",
+          "spec": "500mm × 50m",
+          "pack": {
+            "per": 1,
+            "unit": "롤"
+          },
+          "packPrice": 8900,
+          "quantity": 20,
+          "lineTotal": 178000,
+          "returnable": true
+        },
+        {
+          "productId": "cs-0402",
+          "sku": "CS-0402",
+          "name": "에어캡 롤 0.4T",
+          "spec": "1000mm × 50m",
+          "pack": {
+            "per": 1,
+            "unit": "롤"
+          },
+          "packPrice": 19425,
+          "quantity": 5,
+          "lineTotal": 97125,
+          "returnable": true
+        }
+      ],
+      "totals": {
+        "subtotal": 275125,
+        "vat": 27512,
+        "shipping": 0,
+        "total": 302637
+      },
+      "shipping": {
+        "receiver": "김하나",
+        "phone": "010-0000-0001",
+        "zip": "10010",
+        "address": "경기도 김포시 견본로 12",
+        "detail": "물류동 1층"
+      },
+      "memo": null,
+      "priceSource": "cart",
+      "quoteId": null,
+      "payment": {
+        "method": "transfer",
+        "status": "paid",
+        "paidAt": -1,
+        "failReason": null
+      },
+      "shipment": null,
+      "claim": null,
+      "history": [
+        [
+          "awaiting_payment",
+          -1.5
+        ],
+        [
+          "paid",
+          -1
+        ]
+      ],
+      "agreements": [
+        {
+          "doc": "terms",
+          "version": "2026-10-01"
+        },
+        {
+          "doc": "privacy",
+          "version": "2026-10-01"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "or-05",
+      "accountId": "acc-hanbit",
+      "status": "preparing",
+      "at": -2.5,
+      "lines": [
+        {
+          "productId": "lb-0601",
+          "sku": "LB-0601",
+          "name": "물류 라벨 100 × 150",
+          "spec": "100 × 150mm · 감열",
+          "pack": {
+            "per": 10,
+            "unit": "롤"
+          },
+          "packPrice": 24050,
+          "quantity": 3,
+          "lineTotal": 72150,
+          "returnable": true
+        }
+      ],
+      "totals": {
+        "subtotal": 72150,
+        "vat": 7215,
+        "shipping": 0,
+        "total": 79365
+      },
+      "shipping": {
+        "receiver": "김하나",
+        "phone": "010-0000-0001",
+        "zip": "10010",
+        "address": "경기도 김포시 견본로 12",
+        "detail": "물류동 1층"
+      },
+      "memo": null,
+      "priceSource": "cart",
+      "quoteId": null,
+      "payment": {
+        "method": "card",
+        "status": "paid",
+        "paidAt": -2.5,
+        "failReason": null
+      },
+      "shipment": null,
+      "claim": null,
+      "history": [
+        [
+          "awaiting_payment",
+          -2.5
+        ],
+        [
+          "paid",
+          -2.5
+        ],
+        [
+          "preparing",
+          -2
+        ]
+      ],
+      "agreements": [
+        {
+          "doc": "terms",
+          "version": "2026-10-01"
+        },
+        {
+          "doc": "privacy",
+          "version": "2026-10-01"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "or-06",
+      "accountId": "acc-hanbit",
+      "status": "shipped",
+      "at": -6,
+      "lines": [
+        {
+          "productId": "bx-0101",
+          "sku": "BX-0101",
+          "name": "택배 박스 1호",
+          "spec": "220 × 190 × 90mm",
+          "pack": {
+            "per": 50,
+            "unit": "개"
+          },
+          "packPrice": 22000,
+          "quantity": 10,
+          "lineTotal": 220000,
+          "returnable": true
+        },
+        {
+          "productId": "bx-0103",
+          "sku": "BX-0103",
+          "name": "택배 박스 3호",
+          "spec": "340 × 250 × 210mm",
+          "pack": {
+            "per": 30,
+            "unit": "개"
+          },
+          "packPrice": 24975,
+          "quantity": 6,
+          "lineTotal": 149850,
+          "returnable": true
+        }
+      ],
+      "totals": {
+        "subtotal": 369850,
+        "vat": 36985,
+        "shipping": 0,
+        "total": 406835
+      },
+      "shipping": {
+        "receiver": "김하나",
+        "phone": "010-0000-0001",
+        "zip": "10010",
+        "address": "경기도 김포시 견본로 12",
+        "detail": "물류동 1층"
+      },
+      "memo": null,
+      "priceSource": "cart",
+      "quoteId": null,
+      "payment": {
+        "method": "transfer",
+        "status": "paid",
+        "paidAt": -5.5,
+        "failReason": null
+      },
+      "shipment": {
+        "carrier": "CJ대한통운",
+        "trackingNo": "000011112222",
+        "at": -2
+      },
+      "claim": null,
+      "history": [
+        [
+          "awaiting_payment",
+          -6
+        ],
+        [
+          "paid",
+          -5.5
+        ],
+        [
+          "preparing",
+          -5
+        ],
+        [
+          "shipped",
+          -2
+        ]
+      ],
+      "agreements": [
+        {
+          "doc": "terms",
+          "version": "2026-10-01"
+        },
+        {
+          "doc": "privacy",
+          "version": "2026-10-01"
+        }
+      ],
+      "story": "반품 기한 안 · 단가가 지금과 다름"
+    },
+    {
+      "id": "or-07",
+      "accountId": "acc-hanbit",
+      "status": "shipped",
+      "at": -20,
+      "lines": [
+        {
+          "productId": "tp-0305",
+          "sku": "TP-0305",
+          "name": "크라프트 종이 테이프",
+          "spec": "50mm × 50m",
+          "pack": {
+            "per": 50,
+            "unit": "개"
+          },
+          "packPrice": 51800,
+          "quantity": 2,
+          "lineTotal": 103600,
+          "returnable": true
+        }
+      ],
+      "totals": {
+        "subtotal": 103600,
+        "vat": 10360,
+        "shipping": 0,
+        "total": 113960
+      },
+      "shipping": {
+        "receiver": "김하나",
+        "phone": "010-0000-0001",
+        "zip": "10010",
+        "address": "경기도 김포시 견본로 12",
+        "detail": "물류동 1층"
+      },
+      "memo": null,
+      "priceSource": "cart",
+      "quoteId": null,
+      "payment": {
+        "method": "card",
+        "status": "paid",
+        "paidAt": -20,
+        "failReason": null
+      },
+      "shipment": {
+        "carrier": "한진택배",
+        "trackingNo": "000033334444",
+        "at": -15
+      },
+      "claim": null,
+      "history": [
+        [
+          "awaiting_payment",
+          -20
+        ],
+        [
+          "paid",
+          -20
+        ],
+        [
+          "preparing",
+          -19
+        ],
+        [
+          "shipped",
+          -15
+        ]
+      ],
+      "agreements": [
+        {
+          "doc": "terms",
+          "version": "2026-10-01"
+        },
+        {
+          "doc": "privacy",
+          "version": "2026-10-01"
+        }
+      ],
+      "story": "반품 기한 지남"
+    },
+    {
+      "id": "or-08",
+      "accountId": "acc-hanbit",
+      "status": "canceled",
+      "at": -8,
+      "lines": [
+        {
+          "productId": "bd-0701",
+          "sku": "BD-0701",
+          "name": "PP 밴드 15mm",
+          "spec": "15mm × 1000m",
+          "pack": {
+            "per": 1,
+            "unit": "롤"
+          },
+          "packPrice": 21000,
+          "quantity": 5,
+          "lineTotal": 105000,
+          "returnable": true
+        }
+      ],
+      "totals": {
+        "subtotal": 105000,
+        "vat": 10500,
+        "shipping": 0,
+        "total": 115500
+      },
+      "shipping": {
+        "receiver": "김하나",
+        "phone": "010-0000-0001",
+        "zip": "10010",
+        "address": "경기도 김포시 견본로 12",
+        "detail": "물류동 1층"
+      },
+      "memo": null,
+      "priceSource": "cart",
+      "quoteId": null,
+      "payment": {
+        "method": "transfer",
+        "status": "canceled",
+        "paidAt": null,
+        "failReason": null
+      },
+      "shipment": null,
+      "claim": null,
+      "history": [
+        [
+          "awaiting_payment",
+          -8
+        ],
+        [
+          "canceled",
+          -7.9
+        ]
+      ],
+      "agreements": [
+        {
+          "doc": "terms",
+          "version": "2026-10-01"
+        },
+        {
+          "doc": "privacy",
+          "version": "2026-10-01"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "or-09",
+      "accountId": "acc-hanbit",
+      "status": "auto_canceled",
+      "at": -12,
+      "lines": [
+        {
+          "productId": "lb-0620",
+          "sku": "LB-0620",
+          "name": "취급주의 스티커",
+          "spec": "70 × 30mm · 1000매",
+          "pack": {
+            "per": 10,
+            "unit": "롤"
+          },
+          "packPrice": 17575,
+          "quantity": 2,
+          "lineTotal": 35150,
+          "returnable": true
+        }
+      ],
+      "totals": {
+        "subtotal": 35150,
+        "vat": 3515,
+        "shipping": 0,
+        "total": 38665
+      },
+      "shipping": {
+        "receiver": "김하나",
+        "phone": "010-0000-0001",
+        "zip": "10010",
+        "address": "경기도 김포시 견본로 12",
+        "detail": "물류동 1층"
+      },
+      "memo": null,
+      "priceSource": "cart",
+      "quoteId": null,
+      "payment": {
+        "method": "transfer",
+        "status": "canceled",
+        "paidAt": null,
+        "failReason": null
+      },
+      "shipment": null,
+      "claim": null,
+      "history": [
+        [
+          "awaiting_payment",
+          -12
+        ],
+        [
+          "auto_canceled",
+          -8
+        ]
+      ],
+      "agreements": [
+        {
+          "doc": "terms",
+          "version": "2026-10-01"
+        },
+        {
+          "doc": "privacy",
+          "version": "2026-10-01"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "or-10",
+      "accountId": "acc-hanbit",
+      "status": "cancel_requested",
+      "at": -3,
+      "lines": [
+        {
+          "productId": "bx-0210",
+          "sku": "BX-0210",
+          "name": "무지 정사각 박스 200",
+          "spec": "200 × 200 × 200mm",
+          "pack": {
+            "per": 40,
+            "unit": "개"
+          },
+          "packPrice": 27900,
+          "quantity": 10,
+          "lineTotal": 279000,
+          "returnable": true
+        }
+      ],
+      "totals": {
+        "subtotal": 279000,
+        "vat": 27900,
+        "shipping": 0,
+        "total": 306900
+      },
+      "shipping": {
+        "receiver": "김하나",
+        "phone": "010-0000-0001",
+        "zip": "10010",
+        "address": "경기도 김포시 견본로 12",
+        "detail": "물류동 1층"
+      },
+      "memo": null,
+      "priceSource": "cart",
+      "quoteId": null,
+      "payment": {
+        "method": "transfer",
+        "status": "paid",
+        "paidAt": -2.8,
+        "failReason": null
+      },
+      "shipment": null,
+      "claim": {
+        "kind": "cancel",
+        "reason": "발주 수량을 잘못 넣었습니다",
+        "refundAccount": {
+          "bank": "견본은행",
+          "number": "111-222222-33333",
+          "holder": "한빛물산"
+        },
+        "at": -1
+      },
+      "history": [
+        [
+          "awaiting_payment",
+          -3
+        ],
+        [
+          "paid",
+          -2.8
+        ],
+        [
+          "cancel_requested",
+          -1
+        ]
+      ],
+      "agreements": [
+        {
+          "doc": "terms",
+          "version": "2026-10-01"
+        },
+        {
+          "doc": "privacy",
+          "version": "2026-10-01"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "or-11",
+      "accountId": "acc-hanbit",
+      "status": "return_requested",
+      "at": -10,
+      "lines": [
+        {
+          "productId": "bx-0105",
+          "sku": "BX-0105",
+          "name": "택배 박스 5호",
+          "spec": "410 × 310 × 280mm",
+          "pack": {
+            "per": 20,
+            "unit": "개"
+          },
+          "packPrice": 26825,
+          "quantity": 4,
+          "lineTotal": 107300,
+          "returnable": true
+        }
+      ],
+      "totals": {
+        "subtotal": 107300,
+        "vat": 10730,
+        "shipping": 0,
+        "total": 118030
+      },
+      "shipping": {
+        "receiver": "김하나",
+        "phone": "010-0000-0001",
+        "zip": "10010",
+        "address": "경기도 김포시 견본로 12",
+        "detail": "물류동 1층"
+      },
+      "memo": null,
+      "priceSource": "cart",
+      "quoteId": null,
+      "payment": {
+        "method": "card",
+        "status": "paid",
+        "paidAt": -10,
+        "failReason": null
+      },
+      "shipment": {
+        "carrier": "롯데택배",
+        "trackingNo": "000055556666",
+        "at": -6
+      },
+      "claim": {
+        "kind": "return",
+        "reason": "박스 규격이 주문과 다르게 왔습니다",
+        "refundAccount": null,
+        "at": -4
+      },
+      "history": [
+        [
+          "awaiting_payment",
+          -10
+        ],
+        [
+          "paid",
+          -10
+        ],
+        [
+          "preparing",
+          -9
+        ],
+        [
+          "shipped",
+          -6
+        ],
+        [
+          "return_requested",
+          -4
+        ]
+      ],
+      "agreements": [
+        {
+          "doc": "terms",
+          "version": "2026-10-01"
+        },
+        {
+          "doc": "privacy",
+          "version": "2026-10-01"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "or-12",
+      "accountId": "acc-hanbit",
+      "status": "returned",
+      "at": -16,
+      "lines": [
+        {
+          "productId": "tp-0320",
+          "sku": "TP-0320",
+          "name": "취급주의 인쇄 테이프",
+          "spec": "48mm × 50m",
+          "pack": {
+            "per": 50,
+            "unit": "개"
+          },
+          "packPrice": 45325,
+          "quantity": 4,
+          "lineTotal": 181300,
+          "returnable": true
+        }
+      ],
+      "totals": {
+        "subtotal": 181300,
+        "vat": 18130,
+        "shipping": 0,
+        "total": 199430
+      },
+      "shipping": {
+        "receiver": "김하나",
+        "phone": "010-0000-0001",
+        "zip": "10010",
+        "address": "경기도 김포시 견본로 12",
+        "detail": "물류동 1층"
+      },
+      "memo": null,
+      "priceSource": "cart",
+      "quoteId": null,
+      "payment": {
+        "method": "transfer",
+        "status": "refund_pending",
+        "paidAt": -15.5,
+        "failReason": null
+      },
+      "shipment": {
+        "carrier": "CJ대한통운",
+        "trackingNo": "000077778888",
+        "at": -13
+      },
+      "claim": {
+        "kind": "return",
+        "reason": "인쇄 상태 불량",
+        "refundAccount": {
+          "bank": "견본은행",
+          "number": "111-222222-33333",
+          "holder": "한빛물산"
+        },
+        "at": -10
+      },
+      "history": [
+        [
+          "awaiting_payment",
+          -16
+        ],
+        [
+          "paid",
+          -15.5
+        ],
+        [
+          "preparing",
+          -15
+        ],
+        [
+          "shipped",
+          -13
+        ],
+        [
+          "return_requested",
+          -10
+        ],
+        [
+          "returned",
+          -7
+        ]
+      ],
+      "agreements": [
+        {
+          "doc": "terms",
+          "version": "2026-10-01"
+        },
+        {
+          "doc": "privacy",
+          "version": "2026-10-01"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "or-13",
+      "accountId": "acc-hanbit",
+      "status": "returned",
+      "at": -25,
+      "lines": [
+        {
+          "productId": "ml-0201",
+          "sku": "ML-0201",
+          "name": "HD 택배 봉투 회색",
+          "spec": "250 × 350mm · 50μ",
+          "pack": {
+            "per": 100,
+            "unit": "장"
+          },
+          "packPrice": 16200,
+          "quantity": 10,
+          "lineTotal": 162000,
+          "returnable": true
+        }
+      ],
+      "totals": {
+        "subtotal": 162000,
+        "vat": 16200,
+        "shipping": 0,
+        "total": 178200
+      },
+      "shipping": {
+        "receiver": "김하나",
+        "phone": "010-0000-0001",
+        "zip": "10010",
+        "address": "경기도 김포시 견본로 12",
+        "detail": "물류동 1층"
+      },
+      "memo": null,
+      "priceSource": "cart",
+      "quoteId": null,
+      "payment": {
+        "method": "card",
+        "status": "refunded",
+        "paidAt": -25,
+        "failReason": null
+      },
+      "shipment": {
+        "carrier": "한진택배",
+        "trackingNo": "000013131313",
+        "at": -22
+      },
+      "claim": {
+        "kind": "return",
+        "reason": "주문과 다른 색상이 왔습니다",
+        "refundAccount": null,
+        "at": -20
+      },
+      "history": [
+        [
+          "awaiting_payment",
+          -25
+        ],
+        [
+          "paid",
+          -25
+        ],
+        [
+          "preparing",
+          -24
+        ],
+        [
+          "shipped",
+          -22
+        ],
+        [
+          "return_requested",
+          -20
+        ],
+        [
+          "returned",
+          -18
+        ]
+      ],
+      "agreements": [
+        {
+          "doc": "terms",
+          "version": "2026-10-01"
+        },
+        {
+          "doc": "privacy",
+          "version": "2026-10-01"
+        }
+      ],
+      "story": "반품 완료 → 환불 완료(카드)"
+    },
+    {
+      "id": "or-14",
+      "accountId": "acc-hanbit",
+      "status": "shipped",
+      "at": -5,
+      "lines": [
+        {
+          "productId": "gl-0801",
+          "sku": "GL-0801",
+          "name": "코팅 작업 장갑 NBR",
+          "spec": "M · L · 10켤레",
+          "pack": {
+            "per": 10,
+            "unit": "봉"
+          },
+          "packPrice": 14500,
+          "quantity": 10,
+          "lineTotal": 145000,
+          "returnable": false
+        },
+        {
+          "productId": "bd-0705",
+          "sku": "BD-0705",
+          "name": "케이블 타이 300mm",
+          "spec": "4.8 × 300mm · 100개입",
+          "pack": {
+            "per": 10,
+            "unit": "봉"
+          },
+          "packPrice": 14568,
+          "quantity": 4,
+          "lineTotal": 58272,
+          "returnable": true
+        }
+      ],
+      "totals": {
+        "subtotal": 203272,
+        "vat": 20327,
+        "shipping": 0,
+        "total": 223599
+      },
+      "shipping": {
+        "receiver": "김하나",
+        "phone": "010-0000-0001",
+        "zip": "10010",
+        "address": "경기도 김포시 견본로 12",
+        "detail": "물류동 1층"
+      },
+      "memo": null,
+      "priceSource": "cart",
+      "quoteId": null,
+      "payment": {
+        "method": "transfer",
+        "status": "paid",
+        "paidAt": -4.8,
+        "failReason": null
+      },
+      "shipment": {
+        "carrier": "우체국택배",
+        "trackingNo": "000099990000",
+        "at": -3
+      },
+      "claim": null,
+      "history": [
+        [
+          "awaiting_payment",
+          -5
+        ],
+        [
+          "paid",
+          -4.8
+        ],
+        [
+          "preparing",
+          -4.5
+        ],
+        [
+          "shipped",
+          -3
+        ]
+      ],
+      "agreements": [
+        {
+          "doc": "terms",
+          "version": "2026-10-01"
+        },
+        {
+          "doc": "privacy",
+          "version": "2026-10-01"
+        }
+      ],
+      "story": "반품 불가 품목(코팅 작업 장갑)이 든 주문"
+    },
+    {
+      "id": "or-15",
+      "accountId": "acc-hanbit",
+      "status": "paid",
+      "at": -1.2,
+      "lines": [
+        {
+          "productId": "cs-0410",
+          "sku": "CS-0410",
+          "name": "종이 완충재 허니컴",
+          "spec": "500mm × 100m",
+          "pack": {
+            "per": 1,
+            "unit": "롤"
+          },
+          "packPrice": 33000,
+          "quantity": 10,
+          "lineTotal": 330000,
+          "returnable": true
+        },
+        {
+          "productId": "fm-0502",
+          "sku": "FM-0502",
+          "name": "스트레치 필름 기계용",
+          "spec": "500mm × 1500m · 23μ",
+          "pack": {
+            "per": 1,
+            "unit": "롤"
+          },
+          "packPrice": 41000,
+          "quantity": 8,
+          "lineTotal": 328000,
+          "returnable": true
+        }
+      ],
+      "totals": {
+        "subtotal": 658000,
+        "vat": 65800,
+        "shipping": 0,
+        "total": 723800
+      },
+      "shipping": {
+        "receiver": "김하나",
+        "phone": "010-0000-0001",
+        "zip": "10010",
+        "address": "경기도 김포시 견본로 12",
+        "detail": "물류동 1층"
+      },
+      "memo": null,
+      "priceSource": "quote",
+      "quoteId": "qt-03",
+      "payment": {
+        "method": "transfer",
+        "status": "paid",
+        "paidAt": -0.8,
+        "failReason": null
+      },
+      "shipment": null,
+      "claim": null,
+      "history": [
+        [
+          "awaiting_payment",
+          -1.2
+        ],
+        [
+          "paid",
+          -0.8
+        ]
+      ],
+      "agreements": [
+        {
+          "doc": "terms",
+          "version": "2026-10-01"
+        },
+        {
+          "doc": "privacy",
+          "version": "2026-10-01"
+        }
+      ],
+      "story": "견적에서 전환 — 견적 단가로 고정(A9)"
+    },
+    {
+      "id": "or-21",
+      "accountId": "acc-dawon",
+      "status": "shipped",
+      "at": -9,
+      "lines": [
+        {
+          "productId": "bx-0103",
+          "sku": "BX-0103",
+          "name": "택배 박스 3호",
+          "spec": "340 × 250 × 210mm",
+          "pack": {
+            "per": 30,
+            "unit": "개"
+          },
+          "packPrice": 27000,
+          "quantity": 10,
+          "lineTotal": 270000,
+          "returnable": true
+        },
+        {
+          "productId": "tp-0301",
+          "sku": "TP-0301",
+          "name": "OPP 투명 테이프 48mm",
+          "spec": "48mm × 80m · 45μ",
+          "pack": {
+            "per": 50,
+            "unit": "개"
+          },
+          "packPrice": 39000,
+          "quantity": 3,
+          "lineTotal": 117000,
+          "returnable": true
+        }
+      ],
+      "totals": {
+        "subtotal": 387000,
+        "vat": 38700,
+        "shipping": 0,
+        "total": 425700
+      },
+      "shipping": {
+        "receiver": "최두리",
+        "phone": "010-0000-0002",
+        "zip": "22020",
+        "address": "인천광역시 서구 견본대로 340",
+        "detail": null
+      },
+      "memo": null,
+      "priceSource": "cart",
+      "quoteId": null,
+      "payment": {
+        "method": "transfer",
+        "status": "paid",
+        "paidAt": -8.5,
+        "failReason": null
+      },
+      "shipment": {
+        "carrier": "CJ대한통운",
+        "trackingNo": "000012121212",
+        "at": -7
+      },
+      "claim": null,
+      "history": [
+        [
+          "awaiting_payment",
+          -9
+        ],
+        [
+          "paid",
+          -8.5
+        ],
+        [
+          "preparing",
+          -8
+        ],
+        [
+          "shipped",
+          -7
+        ]
+      ],
+      "agreements": [
+        {
+          "doc": "terms",
+          "version": "2026-10-01"
+        },
+        {
+          "doc": "privacy",
+          "version": "2026-10-01"
+        }
+      ],
+      "story": null
+    }
+  ],
+  "quotes": [
+    {
+      "id": "qt-01",
+      "accountId": "acc-hanbit",
+      "status": "requested",
+      "at": -0.5,
+      "memo": "월 2회 정기 납품 단가 문의",
+      "validUntil": null,
+      "orderId": null,
+      "lines": [
+        {
+          "productId": "bx-0103",
+          "quantity": 40,
+          "quotedPackPrice": null
+        },
+        {
+          "productId": "bx-0105",
+          "quantity": 20,
+          "quotedPackPrice": null
+        }
+      ],
+      "reply": null,
+      "rejectReason": null,
+      "revision": 0,
+      "offered": null,
+      "previousTotal": null
+    },
+    {
+      "id": "qt-02",
+      "accountId": "acc-hanbit",
+      "status": "offered",
+      "at": -3,
+      "memo": "완충재 대량 단가",
+      "validUntil": 5,
+      "orderId": null,
+      "lines": [
+        {
+          "productId": "cs-0402",
+          "quantity": 50,
+          "quotedPackPrice": 18000
+        },
+        {
+          "productId": "cs-0410",
+          "quantity": 20,
+          "quotedPackPrice": 32500
+        }
+      ],
+      "reply": null,
+      "rejectReason": null,
+      "revision": 1,
+      "offered": -2,
+      "previousTotal": null
+    },
+    {
+      "id": "qt-03",
+      "accountId": "acc-hanbit",
+      "status": "converted",
+      "at": -4,
+      "memo": null,
+      "validUntil": 3,
+      "orderId": "or-15",
+      "lines": [
+        {
+          "productId": "cs-0410",
+          "quantity": 10,
+          "quotedPackPrice": 33000
+        },
+        {
+          "productId": "fm-0502",
+          "quantity": 8,
+          "quotedPackPrice": 41000
+        }
+      ],
+      "reply": null,
+      "rejectReason": null,
+      "revision": 1,
+      "offered": -3.5,
+      "previousTotal": null
+    },
+    {
+      "id": "qt-04",
+      "accountId": "acc-hanbit",
+      "status": "offered",
+      "at": -12,
+      "memo": "라벨 단가",
+      "validUntil": -1,
+      "orderId": null,
+      "lines": [
+        {
+          "productId": "lb-0601",
+          "quantity": 20,
+          "quotedPackPrice": 23000
+        }
+      ],
+      "reply": null,
+      "rejectReason": null,
+      "revision": 1,
+      "offered": -11,
+      "previousTotal": null
+    },
+    {
+      "id": "qt-05",
+      "accountId": "acc-hanbit",
+      "status": "offered",
+      "at": -2,
+      "memo": "테이프 묶음",
+      "validUntil": 10,
+      "orderId": null,
+      "lines": [
+        {
+          "productId": "tp-0301",
+          "quantity": 20,
+          "quotedPackPrice": 36000
+        },
+        {
+          "productId": "tp-0299",
+          "quantity": 10,
+          "quotedPackPrice": 35000
+        }
+      ],
+      "reply": null,
+      "rejectReason": null,
+      "revision": 1,
+      "offered": -1.5,
+      "previousTotal": null
+    },
+    {
+      "id": "qt-06",
+      "accountId": "acc-hanbit",
+      "status": "rejected",
+      "at": -6,
+      "memo": "장갑 정기 납품 단가",
+      "validUntil": null,
+      "orderId": null,
+      "lines": [
+        {
+          "productId": "gl-0802",
+          "quantity": 100,
+          "quotedPackPrice": null
+        }
+      ],
+      "reply": null,
+      "rejectReason": "면 작업 장갑은 다음 달 입고 일정이 정해지지 않아 지금은 견적을 드리기 어렵습니다. 코팅 작업 장갑으로 다시 요청해 주시면 바로 보내 드리겠습니다.",
+      "revision": 0,
+      "offered": null,
+      "previousTotal": null
+    },
+    {
+      "id": "qt-07",
+      "accountId": "acc-hanbit",
+      "status": "offered",
+      "at": -7,
+      "memo": "밴드 · 필름 월 단가 — 수량을 늘리면 얼마인지",
+      "validUntil": 12,
+      "orderId": null,
+      "lines": [
+        {
+          "productId": "bd-0701",
+          "quantity": 30,
+          "quotedPackPrice": 6500
+        },
+        {
+          "productId": "fm-0501",
+          "quantity": 10,
+          "quotedPackPrice": 28000
+        }
+      ],
+      "reply": "말씀하신 수량 기준으로 다시 맞췄습니다. 지난 견적서보다 밴드 · 필름 모두 내렸고, 다음 달부터 같은 단가로 이어 드릴 수 있습니다.",
+      "rejectReason": null,
+      "revision": 2,
+      "offered": -1,
+      "previousTotal": 552200
+    },
+    {
+      "id": "qt-08",
+      "accountId": "acc-hanbit",
+      "status": "withdrawn",
+      "at": -9,
+      "memo": "라벨 소량 단가",
+      "validUntil": null,
+      "orderId": null,
+      "lines": [
+        {
+          "productId": "lb-0640",
+          "quantity": 5,
+          "quotedPackPrice": null
+        }
+      ],
+      "reply": null,
+      "rejectReason": null,
+      "revision": 0,
+      "offered": null,
+      "previousTotal": null
+    }
+  ],
+  "carts": {
+    "acc-hanbit": [
+      {
+        "productId": "bx-0103",
+        "quantity": 4,
+        "pricedAt": null
+      },
+      {
+        "productId": "cs-0402",
+        "quantity": 5,
+        "pricedAt": 19800
+      },
+      {
+        "productId": "ml-0310",
+        "quantity": 2,
+        "pricedAt": null
+      },
+      {
+        "productId": "tp-0299",
+        "quantity": 1,
+        "pricedAt": 36075
+      }
+    ]
+  },
+  "quoteBaskets": {
+    "acc-hanbit": [
+      {
+        "productId": "fm-0502",
+        "quantity": 4
+      },
+      {
+        "productId": "ml-0310",
+        "quantity": 2
+      }
+    ]
+  },
+  "notices": [
+    {
+      "id": "nt-01",
+      "title": "추석 연휴 출고 일정 안내",
+      "body": "추석 연휴 출고 일정 안내 — 견본 공지 본문입니다. 목 데이터의 공지 1번입니다.",
+      "at": -1,
+      "pinned": true
+    },
+    {
+      "id": "nt-02",
+      "title": "무통장 입금 기한 안내",
+      "body": "무통장 입금 기한 안내 — 견본 공지 본문입니다. 목 데이터의 공지 2번입니다.",
+      "at": -4,
+      "pinned": true
+    },
+    {
+      "id": "nt-03",
+      "title": "택배 박스 1호 규격 변경 안내",
+      "body": "택배 박스 1호 규격 변경 안내 — 견본 공지 본문입니다. 목 데이터의 공지 3번입니다.",
+      "at": -7,
+      "pinned": false
+    },
+    {
+      "id": "nt-04",
+      "title": "거래처 전용 주문 사이트를 열었습니다",
+      "body": "거래처 전용 주문 사이트를 열었습니다 — 견본 공지 본문입니다. 목 데이터의 공지 4번입니다.",
+      "at": -10,
+      "pinned": false
+    },
+    {
+      "id": "nt-05",
+      "title": "재생지 박스 신상품 입고",
+      "body": "재생지 박스 신상품 입고 — 견본 공지 본문입니다. 목 데이터의 공지 5번입니다.",
+      "at": -13,
+      "pinned": false
+    },
+    {
+      "id": "nt-06",
+      "title": "스트레치 필름 기계용 재고 안내",
+      "body": "스트레치 필름 기계용 재고 안내 — 견본 공지 본문입니다. 목 데이터의 공지 6번입니다.",
+      "at": -16,
+      "pinned": false
+    },
+    {
+      "id": "nt-07",
+      "title": "고객센터 운영 시간 변경",
+      "body": "고객센터 운영 시간 변경 — 견본 공지 본문입니다. 목 데이터의 공지 7번입니다.",
+      "at": -19,
+      "pinned": false
+    },
+    {
+      "id": "nt-08",
+      "title": "세금계산서 정보 입력 안내",
+      "body": "세금계산서 정보 입력 안내 — 견본 공지 본문입니다. 목 데이터의 공지 8번입니다.",
+      "at": -22,
+      "pinned": false
+    },
+    {
+      "id": "nt-09",
+      "title": "작업 장갑 반품 불가 안내",
+      "body": "작업 장갑 반품 불가 안내 — 견본 공지 본문입니다. 목 데이터의 공지 9번입니다.",
+      "at": -25,
+      "pinned": false
+    },
+    {
+      "id": "nt-10",
+      "title": "에어캡 롤 단가 조정 안내",
+      "body": "에어캡 롤 단가 조정 안내 — 견본 공지 본문입니다. 목 데이터의 공지 10번입니다.",
+      "at": -28,
+      "pinned": false
+    },
+    {
+      "id": "nt-11",
+      "title": "연말 정산용 거래 내역 안내",
+      "body": "연말 정산용 거래 내역 안내 — 견본 공지 본문입니다. 목 데이터의 공지 11번입니다.",
+      "at": -31,
+      "pinned": false
+    },
+    {
+      "id": "nt-12",
+      "title": "주문 마감 시각 안내(준비 중)",
+      "body": "주문 마감 시각 안내(준비 중) — 견본 공지 본문입니다. 목 데이터의 공지 12번입니다.",
+      "at": -34,
+      "pinned": false
+    },
+    {
+      "id": "nt-13",
+      "title": "개인정보 처리방침 개정 안내",
+      "body": "개인정보 처리방침 개정 안내 — 견본 공지 본문입니다. 목 데이터의 공지 13번입니다.",
+      "at": -37,
+      "pinned": false
+    },
+    {
+      "id": "nt-14",
+      "title": "견적 요청 사용법",
+      "body": "견적 요청 사용법 — 견본 공지 본문입니다. 목 데이터의 공지 14번입니다.",
+      "at": -40,
+      "pinned": false
+    }
+  ],
+  "faqs": [
+    {
+      "id": "fq-1",
+      "category": "주문",
+      "question": "여러 상품을 한꺼번에 담을 수 있습니까?",
+      "answer": "상품 목록에서 수량을 넣고 「선택 상품 담기」를 누르면 한꺼번에 장바구니로 들어갑니다."
+    },
+    {
+      "id": "fq-2",
+      "category": "주문",
+      "question": "최소 주문 수량은 어디서 확인합니까?",
+      "answer": "상품마다 목록과 상세에 최소 주문 수량과 주문 단위가 보입니다."
+    },
+    {
+      "id": "fq-3",
+      "category": "결제",
+      "question": "무통장 입금 기한은 언제까지입니까?",
+      "answer": "주문한 날부터 정해진 날수가 지난 날 자정까지입니다. 기한이 지나면 주문이 자동으로 취소됩니다."
+    },
+    {
+      "id": "fq-4",
+      "category": "결제",
+      "question": "카드 결제가 실패했습니다.",
+      "answer": "주문 상세에서 다시 결제할 수 있습니다. 주문은 결제 대기로 남아 있습니다."
+    },
+    {
+      "id": "fq-5",
+      "category": "배송",
+      "question": "송장 번호는 어디서 확인합니까?",
+      "answer": "마이페이지 배송 현황 · 주문 상세에서 택배사와 송장 번호를 봅니다."
+    },
+    {
+      "id": "fq-6",
+      "category": "반품",
+      "question": "반품은 언제까지 신청합니까?",
+      "answer": "출고일부터 7일 안에 주문 상세에서 신청합니다. 반품 불가로 표시된 품목은 받지 않습니다."
+    },
+    {
+      "id": "fq-7",
+      "category": "반품",
+      "question": "교환할 수 있습니까?",
+      "answer": "교환은 따로 받지 않습니다. 반품한 뒤 다시 주문해 주십시오."
+    },
+    {
+      "id": "fq-8",
+      "category": "회원",
+      "question": "가입 승인은 얼마나 걸립니까?",
+      "answer": "담당자가 사업자 정보를 확인한 뒤 승인합니다. 결과는 이메일로 알립니다."
+    }
+  ],
+  "inquiries": [
+    {
+      "id": "iq-01",
+      "accountId": "acc-hanbit",
+      "subject": "택배 박스 5호 입고 예정",
+      "body": "재고가 적은데 다음 입고가 언제인지 알려 주십시오.",
+      "productId": "bx-0105",
+      "orderId": null,
+      "at": -1,
+      "answer": null,
+      "answeredAt": null,
+      "answerEditedAt": null
+    },
+    {
+      "id": "iq-02",
+      "accountId": "acc-hanbit",
+      "subject": "송장 조회가 안 됩니다",
+      "body": "주문한 박스의 송장이 조회되지 않습니다.",
+      "productId": null,
+      "orderId": "or-06",
+      "at": -1.8,
+      "answer": "택배사 전산 반영까지 하루 정도 걸립니다. 내일 다시 확인해 주십시오.",
+      "answeredAt": -1.5,
+      "answerEditedAt": -1.2
+    }
+  ]
+}

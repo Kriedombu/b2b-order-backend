@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+pnpm-lock.yaml
+# 계약 원본 — 바이트 그대로 두 프론트 레포의 사본과 맞춘다(사본 일치 검사). 서식기가 바꾸면 사본과 갈라진다
+contract/
+# 시드 — 사용자 웹 레포 목 데이터의 바이트 사본(pnpm check:copies)
+db/seed/data.json
+# 계약에서 만든 API 문서(생성물) — npx @redocly/cli@1.34.5 build-docs contract/openapi.yaml -o docs/operations/api.html
+docs/operations/api.html

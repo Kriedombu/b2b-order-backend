@@ -1,0 +1,40 @@
+# 로컬 PostgreSQL — 레포마다 컨테이너 하나. 호스트 포트는 .env(또는 셸)의 DB_PORT(없으면 54320)
+# PostgreSQL 18 이미지는 데이터 위치가 /var/lib/postgresql/18/docker다 — 볼륨은 그 위 /var/lib/postgresql에 건다(이미지의 VOLUME)
+# db/init은 볼륨이 비어 있을 때(처음 띄울 때) 한 번만 돈다 — 시험 DB(app_test)를 만든다
+# 프로젝트 이름을 고정한다 — 폴더 이름이 달라도 컨테이너 · 볼륨이 b2b-order-backend-* 로 정해지고, 다른 복제본의 컨테이너 · 볼륨과 섞이지 않는다
+name: b2b-order-backend
+
+services:
+  db:
+    image: postgres:18.6
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    ports:
+      - "127.0.0.1:${DB_PORT:-54320}:5432"
+    volumes:
+      - db:/var/lib/postgresql
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  # 트랜잭션 풀러 실측용(데모 — Supabase 6543과 같은 모드 · db/pooler/pgbouncer.ini) — 기본으로는 뜨지 않는다(profile).
+  # 켜기: docker compose --profile pooler up -d --wait pooler · 끄기: docker compose --profile pooler rm -sf pooler. 호스트 포트 POOLER_PORT(없으면 54335)
+  pooler:
+    image: ghcr.io/cloudnative-pg/pgbouncer:1.24.1
+    profiles: ["pooler"]
+    entrypoint: ["pgbouncer", "/etc/pgbouncer-test/pgbouncer.ini"]
+    volumes:
+      - ./db/pooler:/etc/pgbouncer-test:ro
+    ports:
+      - "127.0.0.1:${POOLER_PORT:-54335}:6432"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db:

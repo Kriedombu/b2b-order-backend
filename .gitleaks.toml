@@ -1,0 +1,4 @@
+# gitleaks 설정 — 기본 규칙을 그대로 쓰고, 확인한 거짓 양성만 좁게 허용한다
+[extend]
+useDefault = true
+# 운영 문서 gcloud 명령의 Secret Manager 비밀 이름(값 아님) 한 건은 .gitleaksignore에 지문으로 뺀다

@@ -1,0 +1,9 @@
+# 의존성 고정 — @sentry/node 11.6.0 → @sentry/bundler-plugins → glob 13(GHSA-3g3m-2fjr-6pw4 · minimatch GHSA-g3hv-75wg-m249 · 중간 등급 — 2026-11-06 CI 감사 빨강).
+# 고친 판을 끌어오는 Sentry는 11.11.0(2026-11-05 공개 — pnpm 최소 공개 기간 안)뿐이라 glob만 올린다. @sentry/node를 11.11 이상으로 올리면 이 줄을 지운다. 이미지 빌드에도 들어간다(Dockerfile)
+overrides:
+  glob: 14.0.3
+
+# @sentry/*를 맨 위 node_modules로도 올린다 — Vercel 함수 빌더의 타입 검사는 심링크를 풀지 않아(로컬 tsc --preserveSymlinks로 같은 오류 2줄 재현 · 2026-11-17)
+# @sentry/node 타입이 부르는 @sentry/core를 pnpm 배치에서 찾지 못했다(빌드 로그 「dataCollection · dsn이 NodeOptions에 없다」 — 실행 영향 없음 · docs/데모-배포.md 9-1 기타)
+publicHoistPattern:
+  - "@sentry/*"

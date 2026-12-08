@@ -1,0 +1,46 @@
+{
+  "name": "b2b-order-backend",
+  "version": "0.0.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.18.0 <25"
+  },
+  "packageManager": "pnpm@11.24.0",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/server.ts",
+    "start": "node --env-file-if-exists=.env src/server.ts",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:migrate": "node --env-file-if-exists=.env db/migrate.ts",
+    "db:seed": "node --env-file-if-exists=.env src/seed.ts",
+    "db:backup": "node --env-file-if-exists=.env scripts/db-backup.ts",
+    "db:restore-drill": "node --env-file-if-exists=.env scripts/db-restore-drill.ts",
+    "test": "node --env-file-if-exists=.env --test --test-concurrency=1 \"test/**/*.test.ts\"",
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:health": "node --env-file-if-exists=.env scripts/check-health.ts",
+    "check:residue": "node scripts/check-residue.ts",
+    "check:copies": "node scripts/check-copies.ts",
+    "gate:fast": "pnpm typecheck && pnpm lint && pnpm format:check",
+    "gate": "pnpm gate:fast && pnpm check:residue && pnpm check:copies && pnpm db:up && pnpm db:migrate && pnpm test && pnpm check:health"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.6",
+    "@sentry/node": "11.6.0",
+    "es-hangul": "2.4.0",
+    "hono": "4.13.16",
+    "postgres": "3.4.9"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@types/node": "24.19.1",
+    "eslint": "9.39.5",
+    "prettier": "3.9.9",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.71.1"
+  }
+}

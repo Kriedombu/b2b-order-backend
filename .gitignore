@@ -1,0 +1,30 @@
+# 의존성
+node_modules/
+
+# 환경 변수 — .env.example만 커밋한다
+.env
+.env.*
+!.env.example
+
+# 시험 · 기록
+coverage/
+*.log
+
+# macOS
+.DS_Store
+backups/
+
+# 이미지 저장소(로컬 fs — src/storage.ts)
+.storage/
+
+# 배포 — 사람마다 다른 값(프로젝트 · 메일 웹 앱 주소 · 알림 주소 — deploy/local.env.example)
+deploy/local.env
+
+# Vercel 연결(vercel link) · 데모 공개값(비밀 아님 — deploy/demo/20-put-secrets.sh가 씀)
+.vercel/
+deploy/demo/공개값.txt
+# 아래 둘은 vercel link가 스스로 붙이는 줄(없으면 실행마다 다시 붙는다 — 위 줄 · deploy/local.env와 겹침)
+.vercel
+.env*
+# 위 줄(.env*)이 앞의 예외를 덮는다 — 값 없는 예시 파일은 다시 넣는다
+!.env.example

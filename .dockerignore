@@ -1,0 +1,14 @@
+# 이미지에 들일 것만 적는다(나머지는 모두 뺀다) — 비밀(.env 계열) · 손 시험 산출물(.storage · backups) · 문서 · 시험 · node_modules(이미지 안에서 설치)가 들어가지 않게
+# 확인: docker run --rm --entrypoint find <이미지> /app -path /app/node_modules -prune -o -type f -print(deploy/README.md)
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!src/
+!db/
+!scripts/
+# 들인 폴더 안에서도 다시 뺀다
+**/.env
+**/.env.*
+**/*.dump
+**/.DS_Store

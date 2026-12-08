@@ -1,0 +1,20 @@
+# 데모 Worker — Cron 둘(index.js · docs/데모-배포.md): 매시 정각 백엔드(Vercel 함수) POST /jobs/demo-reset(작업 비밀 머리글) · 5분마다 웹 첫 화면 · 어드민 로그인 GET(콜드 스타트 방지 — 헬스체크 5분)
+# Vercel Hobby Cron은 하루 한 번뿐이라 매시는 Cloudflare에 둔다(vercel.com/docs/schedules/cron-jobs/usage-and-pricing). Cron은 UTC — 「0 * * * *」는 매시 정각(한국 시각도 정각)
+# 무료 한도: Cron 계정당 5개 · Cron 한 번 CPU 10ms(fetch 기다림은 세지 않음) · 벽시계 15분(developers.cloudflare.com/workers/platform/limits)
+# 배포: npx wrangler deploy --config deploy/demo/worker/wrangler.toml
+# 비밀: npx wrangler secret put JOB_SECRET --config deploy/demo/worker/wrangler.toml   ← 백엔드 Vercel 환경 변수 JOB_SECRET과 같은 값. 여기 · 레포에 두지 않는다
+name = "b2b-order-demo-reset"
+main = "index.js"
+compatibility_date = "2026-10-01"
+# 주소로 부를 일이 없다(fetch는 404) — workers.dev 주소를 열지 않는다
+workers_dev = false
+
+[triggers]
+# 글은 index.js RESET_CRON · WARM_CRON과 같아야 한다(scheduled가 controller.cron으로 가른다) · 정각에는 둘 다 돈다(되돌림 + 깨우기)
+crons = ["0 * * * *", "*/5 * * * *"]
+
+[vars]
+# 세 앱의 Vercel 프로덕션 주소(끝 / 없이 · 비밀 아님) — 예시 값이다. 배포하는 사람이 자기 프로젝트 주소로 바꾼다
+BACKEND_URL = "https://example-backend.vercel.app"
+WEB_URL = "https://example-web.vercel.app"
+ADMIN_URL = "https://example-admin.vercel.app"

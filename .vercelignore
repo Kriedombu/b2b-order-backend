@@ -1,0 +1,12 @@
+# Vercel CLI로 올릴 때 빼는 것 — 비밀 · 손 시험 산출물 · 배포에 쓰지 않는 폴더(git 연결 배포는 .gitignore가 이미 뺀다).
+# 폴더는 끝 / 없이(웹 · 어드민 실측 — 붙이면 빠지지 않았다 · docs/데모-배포.md 9-1 기타)
+# CLI는 .gitignore를 따르지 않아, 여기 적지 않으면 로컬 .env가 그대로 올라간다
+.env
+.env.*
+deploy/local.env
+.storage
+backups
+node_modules
+docs
+test
+deploy
