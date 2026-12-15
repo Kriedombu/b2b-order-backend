@@ -4,15 +4,17 @@
 
 Node가 TypeScript를 빌드 없이 바로 실행하는 Hono 서버 + PostgreSQL 18이다. API 계약(OpenAPI) 원본을 이 레포가 갖는다.
 
+> 포트폴리오용 프로젝트다. 회사 · 거래처 · 상품은 모두 지어낸 것이다.
+
 ## 레포 셋
 
 모노레포가 아니라 형제 폴더 세 레포다. 레포 사이의 경계는 **API 계약 파일 하나**(`contract/openapi.yaml`)다.
 
-| 레포                         | 역할                                                                            |
-| ---------------------------- | ------------------------------------------------------------------------------- |
-| `b2b-order-backend`(이 레포) | API 서버 · DB · 계약 원본 · 배포 스크립트                                       |
-| `b2b-order-web`              | 거래처가 쓰는 사용자 웹(Next.js) — 계약 사본 · 목 데이터(= 이 레포의 시드 원본) |
-| `b2b-order-admin`            | 관리자가 쓰는 어드민 웹(Next.js) — 계약 사본                                    |
+| 레포                                                              | 역할                                                                            |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `b2b-order-backend`(이 레포)                                      | API 서버 · DB · 계약 원본 · 배포 스크립트                                       |
+| [`b2b-order-web`](https://github.com/Kriedombu/b2b-order-web)     | 거래처가 쓰는 사용자 웹(Next.js) — 계약 사본 · 목 데이터(= 이 레포의 시드 원본) |
+| [`b2b-order-admin`](https://github.com/Kriedombu/b2b-order-admin) | 관리자가 쓰는 어드민 웹(Next.js) — 계약 사본                                    |
 
 - 두 프론트는 계약을 바이트 그대로 복사해 쓰고, 각 레포의 검사가 원본과 같은지 본다([ADR 0005](docs/adr/0005-single-openapi-contract.md)).
 - 반대로 시드(`db/seed/data.json`) · 견본 그림(`db/seed/images/`) · 거절 문구(`src/messages.ts`)는 사용자 웹이 원본이고 이 레포가 사본이다 — `pnpm check:copies`가 형제 폴더 `../b2b-order-web`(또는 `WEB_ORIGIN`)과 비교한다. 형제 폴더가 없으면 건너뛴다고 쓰고 통과한다.
