@@ -6,6 +6,8 @@ Node가 TypeScript를 빌드 없이 바로 실행하는 Hono 서버 + PostgreSQL
 
 > 포트폴리오용 프로젝트다. 회사 · 거래처 · 상품은 모두 지어낸 것이다.
 
+**데모:** 사용자 웹 https://b2b-demo-web.vercel.app · 관리자 화면 https://b2b-demo-admin.vercel.app
+
 ## 레포 셋
 
 모노레포가 아니라 형제 폴더 세 레포다. 레포 사이의 경계는 **API 계약 파일 하나**(`contract/openapi.yaml`)다.
